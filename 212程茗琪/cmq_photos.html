@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  作者：程茗琪
+  建立时间：2026-11-25
+  使用大模型：GLM-5.3-Flash
+  功能名称：LLM实践测试展示页面（五张截图 · 竖版单列 · 放进 img 文件夹自动显示）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM实践测试 · 展示页面</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:linear-gradient(160deg,#fff8ef,#fdeef0 60%,#fff8ef);min-height:100vh;color:#3d3229}
+
+  .cmq_wrap{max-width:1060px;margin:0 auto;padding:44px 20px 70px}
+
+  /* 顶部标题区 */
+  .cmq_head{text-align:center;margin-bottom:36px}
+  .cmq_head .cmq_badge{display:inline-block;font-size:12.5px;letter-spacing:3px;color:#a4703d;background:#fff;border:1px solid #ecd3b4;border-radius:999px;padding:6px 18px;margin-bottom:14px}
+  .cmq_head h1{font-size:32px;letter-spacing:2px;color:#43301d}
+  .cmq_head h1 b{color:#e8890c}
+  .cmq_head p{margin-top:10px;font-size:14px;color:#9b8672}
+
+  /* 展示列表：单列竖排，一行一张大图，居中显示 */
+  .cmq_grid{display:flex;flex-direction:column;gap:28px;max-width:620px;margin:0 auto}
+
+  /* 单张照片卡片 */
+  .cmq_card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(120,84,40,.12);transition:transform .25s,box-shadow .25s}
+  .cmq_card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(120,84,40,.2)}
+
+  /* 照片区：未放照片时显示虚线占位（竖版大图） */
+  .cmq_card .cmq_pic{width:100%;height:560px;object-fit:cover;display:none;background:#f3e9dd}
+  .cmq_card .cmq_pic.cmq_show{display:block}
+  .cmq_card .cmq_pic_tip{height:560px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#b8a793;border-bottom:1.5px dashed #e0c69e;background:#fffdf6;line-height:2;padding:0 14px}
+  .cmq_card .cmq_pic_tip.cmq_hide{display:none}
+
+  /* 说明文字区（文字可直接在本页源码里改） */
+  .cmq_card .cmq_body{padding:16px 18px 20px}
+  .cmq_card h3{font-size:17px;color:#43301d;letter-spacing:1px;margin-bottom:8px}
+  .cmq_card p{font-size:13.5px;line-height:1.9;color:#7d6a56}
+
+  /* 返回首页 */
+  .cmq_back{text-align:center;margin-top:40px}
+  .cmq_back a{display:inline-block;text-decoration:none;color:#43301d;font-size:14px;font-weight:bold;background:#fff;border:1px solid #ecd3b4;border-radius:999px;padding:9px 24px;transition:transform .2s,box-shadow .2s}
+  .cmq_back a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(120,84,40,.16)}
+
+  footer{text-align:center;margin-top:30px;color:#b8a793;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="cmq_wrap">
+
+  <div class="cmq_head">
+    <span class="cmq_badge">L L M 实 践 测 试 · 成 果 展 示</span>
+    <h1>LLM 实践测试 · <b>展示页面</b></h1>
+    <p>六张截图 · 把图片命名为 cmq_photo1.png ~ cmq_photo6.png 放进 img 文件夹，刷新即显示</p>
+  </div>
+
+  <!-- 展示列表：5 个图片位，src 指向 img/cmq_photo1~5.jpg，图片缺失时 JS 自动显示占位提示 -->
+  <div class="cmq_grid">
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo1.png" alt="展示一">
+      <div class="cmq_pic_tip">📷 展示位一：把图片命名为 <b>cmq_photo1.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示一</h3>
+        <p>AI模型聊天截图。</p>
+      </div>
+    </div>
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo2.png" alt="展示二">
+      <div class="cmq_pic_tip">📷 展示位二：把图片命名为 <b>cmq_photo2.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示二</h3>
+        <p>硅基流动模型聊天截图。</p>
+      </div>
+    </div>
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo3.png" alt="展示三">
+      <div class="cmq_pic_tip">📷 展示位三：把图片命名为 <b>cmq_photo3.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示三</h3>
+        <p>七牛模型聊天截图。</p>
+      </div>
+    </div>
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo4.png" alt="展示四">
+      <div class="cmq_pic_tip">📷 展示位四：把图片命名为 <b>cmq_photo4.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示四</h3>
+        <p>知识库模型聊天截图。</p>
+      </div>
+    </div>
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo5.png" alt="展示五">
+      <div class="cmq_pic_tip">📷 展示位五：把图片命名为 <b>cmq_photo5.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示五</h3>
+        <p>图片识别</p>
+      </div>
+    </div>
+
+    <div class="cmq_card">
+      <img class="cmq_pic" src="img/cmq_photo6.png" alt="展示六">
+      <div class="cmq_pic_tip">📷 展示位六：把图片命名为 <b>cmq_photo6.png</b> 放进 img 文件夹</div>
+      <div class="cmq_body">
+        <h3>展示六</h3>
+        <p>语音识别</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cmq_back"><a href="index.html">← 返回首页</a></div>
+  <footer>LLM 实践测试展示页面 · 高级网页设计 · 2026-2027-1</footer>
+</div>
+
+<script>
+  // 功能：照片墙——图片已放进 img 时显示照片并隐藏占位提示；图片缺失时反过来（监听 error 事件）
+  document.querySelectorAll('.cmq_pic').forEach(function(cmq_img){
+    var cmq_tip = cmq_img.nextElementSibling;
+    cmq_img.addEventListener('load', function(){
+      cmq_img.classList.add('cmq_show');
+      if (cmq_tip) cmq_tip.classList.add('cmq_hide');
+    });
+    cmq_img.addEventListener('error', function(){
+      cmq_img.classList.remove('cmq_show');
+      if (cmq_tip) cmq_tip.classList.remove('cmq_hide');
+    });
+  });
+</script>
+</body>
+</html>
