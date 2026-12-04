@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<!-- 姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>营地AI</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_body cmq_body-ai">
+    <!-- 顶栏 -->
+    <div class="cmq_ai-top">
+      <button id="btnBack" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5 1.6-1.6L11.2 12l5.9-5.9z"/></svg>
+      </button>
+      <button id="btnMore" aria-label="更多">
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+      </button>
+    </div>
+
+    <!-- 欢迎区 -->
+    <div class="cmq_ai-hero" id="aiHero">
+      <div class="cmq_ai-title">营地AI<span class="cmq_ai-beta">beta</span></div>
+      <div class="cmq_ai-hello">Hello，我是最懂你的游戏助手</div>
+      <div class="cmq_ai-question">「大连下大雨」有什么可以帮你的吗？</div>
+    </div>
+
+    <!-- 大家都在问 -->
+    <div class="cmq_ai-hotlabel" id="aiHotLabel">大家都在问</div>
+    <div class="cmq_ai-chips" id="aiChips">
+      <button class="cmq_ai-chip">刀锋宝贝怎么玩</button>
+      <button class="cmq_ai-chip">曹操新皮肤</button>
+      <button class="cmq_ai-chip">万象棋联动棋盘锦绣星河</button>
+      <button class="cmq_ai-chip">王者荣耀世界S2体验服</button>
+    </div>
+
+    <!-- 弹性占位：把输入框顶到底部 -->
+    <div class="cmq_ai-spacer" id="aiSpacer"></div>
+
+    <!-- 对话消息区 -->
+    <div class="cmq_ai-msgs cmq_ai-hide" id="aiMsgs"></div>
+
+    <!-- 底部输入框 -->
+    <div class="cmq_ai-inputwrap">
+      <div class="cmq_ai-inputbar">
+        <input id="aiInput" type="text" placeholder="曹操新皮肤" maxlength="200">
+        <button class="cmq_ai-plus" id="btnSend" aria-label="发送">＋</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_ai.js"></script>
+</body>
+</html>

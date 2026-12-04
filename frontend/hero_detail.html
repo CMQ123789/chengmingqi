@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
+  页面：英雄详情页（URL 传参 ?id= 读取英雄详情）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#12151c">
+  <title>王者营地 - 英雄详情</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_hd-body">
+    <!-- 顶部返回 -->
+    <header class="cmq_hd-nav">
+      <button class="cmq_hd-back" id="btnBack" aria-label="返回">&#8249;</button>
+      <h1>英雄详情</h1>
+      <span class="cmq_hd-navspace"></span>
+    </header>
+
+    <!-- 大图横幅 -->
+    <div class="cmq_hd-banner">
+      <img id="heroImg" src="" alt="英雄立绘">
+    </div>
+
+    <!-- 名称信息 -->
+    <section class="cmq_hd-head">
+      <div class="cmq_hd-titlerow">
+        <b id="heroName">--</b>
+        <span id="heroTitle">--</span>
+        <i id="heroCat">--</i>
+      </div>
+      <div class="cmq_hd-stats">
+        <div class="cmq_hd-stat">
+          <span>上手难度</span>
+          <em id="heroDiff">-</em>
+        </div>
+        <div class="cmq_hd-stat">
+          <span>人气热度</span>
+          <em id="heroPop">-</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- 英雄描述 -->
+    <section class="cmq_hd-sec">
+      <h2>英雄故事</h2>
+      <p id="heroDesc">加载中…</p>
+    </section>
+
+    <!-- 技能列表 -->
+    <section class="cmq_hd-sec">
+      <h2>技能介绍</h2>
+      <div id="skillList"></div>
+    </section>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_hero_detail.js"></script>
+</body>
+</html>

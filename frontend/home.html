@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<!-- 姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <title>王者营地 - 推荐</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_body cmq_body-home">
+    <!-- 顶部频道栏 -->
+    <header class="cmq_home-header">
+      <div class="cmq_home-tabs">
+        <button class="cmq_tab" data-channel="关注">关注</button>
+        <button class="cmq_tab cmq_tab-active" data-channel="推荐">推荐</button>
+        <button class="cmq_tab" data-channel="圈子">圈子</button>
+        <button class="cmq_tab" data-channel="农场">农场</button>
+        <button class="cmq_tab" data-channel="热评">热评</button>
+        <div class="cmq_tab-icons">
+          <button class="cmq_tab-icon" id="btnAi" aria-label="AI助手" style="border:none;background:none;color:#333;">
+            <img src="images/cmq_ai.png" alt="AI助手" style="width:22px;height:22px;display:block;object-fit:contain;">
+          </button>
+          <button class="cmq_tab-icon" id="btnBolt" aria-label="快捷入口" style="border:none;background:none;color:#333;">
+            <img src="images/cmq_magic.png" alt="魔法棒" style="width:22px;height:22px;display:block;object-fit:contain;">
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cmq_home-scroll">
+      <div id="feedRecommend">
+      <!-- 热门活动轮播 -->
+      <h2 class="cmq_hot-title">热门活动</h2>
+      <div class="cmq_carousel" id="cmqCarousel">
+        <div class="cmq_carousel-track" id="cmqCarouselTrack">
+          <div class="cmq_carousel-slide"><img src="images/cmq_banner3.jpg" alt="现金红包待领取"></div>
+          <div class="cmq_carousel-slide"><img src="images/cmq_banner1.jpg" alt="S2更新倒计时打卡"></div>
+          <div class="cmq_carousel-slide"><img src="images/cmq_banner2.jpg" alt="抢先下载资源包"></div>
+          <div class="cmq_carousel-slide"><img src="images/cmq_banner4.jpg" alt="备战S2组队打卡领福利"></div>
+          <div class="cmq_carousel-slide"><img src="images/cmq_banner5.jpg" alt="摇一摇红包好礼抽不停"></div>
+        </div>
+        <div class="cmq_carousel-dots" id="cmqCarouselDots"></div>
+      </div>
+
+      <!-- 帖子1：梦醒时夜续～ -->
+      <article class="cmq_post">
+        <div class="cmq_post-head">
+          <img class="cmq_post-avatar" src="images/cmq_avatar-meng.jpg" alt="梦醒时夜续头像">
+          <div>
+            <div class="cmq_post-name">梦醒时夜续～ <span class="cmq_post-badge"><svg><use href="#cmq_badge"></use></svg></span></div>
+          </div>
+        </div>
+        <div class="cmq_post-title">四家河洛，唯我独尊～</div>
+        <div class="cmq_post-text"><span class="cmq_post-topic">#万象模拟万速玩法上线</span> 这老头居然也玩狄仁杰，😂把我同行卷惨了</div>
+        <div class="cmq_post-imgs">
+          <img src="images/cmq_post1-1.jpg" alt="对局截图" data-img>
+          <img src="images/cmq_post1-2.jpg" alt="阵容组合" data-img>
+        </div>
+        <div class="cmq_post-actions">
+          <button class="cmq_post-act" data-act="分享"><svg><use href="#icon-a-fenxiangweifenxiang"></use></svg>分享</button>
+          <button class="cmq_post-act" data-act="评论"><svg><use href="#cmq_comment"></use></svg>评论</button>
+          <button class="cmq_post-act" data-act="赞"><svg><use href="#icon-good"></use></svg>赞</button>
+        </div>
+      </article>
+
+      <!-- 帖子2：瑜瑜超甜 -->
+      <article class="cmq_post">
+        <div class="cmq_post-head">
+          <img class="cmq_post-avatar" src="images/cmq_avatar-yu.jpg" alt="瑜瑜超甜头像">
+          <div>
+            <div class="cmq_post-name">瑜瑜超甜 <span class="cmq_post-badge"><svg><use href="#cmq_badge"></use></svg></span></div>
+            <div class="cmq_post-sub">腾讯作者</div>
+          </div>
+        </div>
+        <div class="cmq_post-title">投票活动第一天，和我想的差不多，没想到艾琳、澜票数这么高</div>
+        <div class="cmq_post-text">王者荣耀皮肤投票活动已经正式开启了，我看了一下今天的投票数据，基本上和我预想的一样，<span class="cmq_post-fold cmq_post-fold-hidden">艾琳和刀锋宝贝位列前二，花木兰的蛇奇境·逐鹿票数也在追赶，最终票选第一的皮肤将会来到王者峡谷。</span><span class="cmq_post-more" id="btnMore">…全文</span></div>
+        <div class="cmq_post-imgs">
+          <img src="images/cmq_post2-1.jpg" alt="皮肤票选" data-img>
+          <img src="images/cmq_post2-2.jpg" alt="刀锋宝贝" data-img>
+          <img src="images/cmq_post2-3.jpg" alt="艾琳" data-img>
+        </div>
+        <div class="cmq_post-actions">
+          <button class="cmq_post-act" data-act="分享"><svg><use href="#icon-a-fenxiangweifenxiang"></use></svg>分享</button>
+          <button class="cmq_post-act" data-act="评论"><svg><use href="#cmq_comment"></use></svg>评论</button>
+          <button class="cmq_post-act" data-act="赞"><svg><use href="#icon-good"></use></svg>赞</button>
+        </div>
+      </article>
+      </div><!-- /feedRecommend -->
+
+      <!-- 关注频道 -->
+      <div id="feedFollow" hidden>
+        <!-- 关注头像行 -->
+        <div class="cmq_fl-avatars">
+          <div class="cmq_fl-avitem" data-fl="王者荣耀"><img class="cmq_fl-av" src="images/cmq_follow_avatar.png" alt="王者荣耀"><span>王者荣耀</span></div>
+          <div class="cmq_fl-avitem" data-fl="关注更多"><img class="cmq_fl-av" src="images/cmq_follow_more.jpg" alt="关注更多"><span>关注更多</span></div>
+        </div>
+
+        <!-- 帖子1：版本更新公告 -->
+        <article class="cmq_post">
+          <div class="cmq_post-head">
+            <img class="cmq_post-avatar" src="images/cmq_follow_avatar.png" alt="王者荣耀头像">
+            <div>
+              <div class="cmq_post-name">王者荣耀 <img class="cmq_fl-badge" src="images/cmq_follow_badge1.png" alt="认证"><img class="cmq_fl-badge" src="images/cmq_follow_badge2.png" alt="等级"></div>
+              <div class="cmq_post-sub">2小时前</div>
+            </div>
+          </div>
+          <div class="cmq_post-title">12月3日版本更新公告</div>
+          <div class="cmq_post-text">亲爱的召唤师： 我们计划在2026年12月3日5:00-8:00对全服进行不停机更新。【更...<span class="cmq_post-more">全文</span></div>
+          <div class="cmq_post-imgs">
+            <img src="images/cmq_follow_p1.jpg" alt="源梦皮肤设计大赛" data-img>
+            <img src="images/cmq_follow_p2.jpg" alt="英雄玩法升级投票" data-img>
+            <span class="cmq_fl-stack"><img src="images/cmq_follow_p3.jpg" alt="6元秒杀" data-img><i class="cmq_fl-more10">+10</i></span>
+          </div>
+          <div class="cmq_post-actions">
+            <button class="cmq_post-act" data-act="分享"><svg><use href="#icon-a-fenxiangweifenxiang"></use></svg>分享<i class="cmq_act-num">4</i></button>
+            <button class="cmq_post-act" data-act="评论"><svg><use href="#cmq_comment"></use></svg>评论<i class="cmq_act-num">265</i></button>
+            <button class="cmq_post-act" data-act="赞"><svg><use href="#icon-good"></use></svg>赞<i class="cmq_act-num">756</i></button>
+          </div>
+        </article>
+
+        <!-- 帖子2：英雄平衡性调整 -->
+        <article class="cmq_post">
+          <div class="cmq_post-head">
+            <img class="cmq_post-avatar" src="images/cmq_follow_avatar.png" alt="王者荣耀头像">
+            <div>
+              <div class="cmq_post-name">王者荣耀 <img class="cmq_fl-badge" src="images/cmq_follow_badge1.png" alt="认证"><img class="cmq_fl-badge" src="images/cmq_follow_badge2.png" alt="等级"></div>
+              <div class="cmq_post-sub">2小时前</div>
+            </div>
+          </div>
+          <div class="cmq_post-title">英雄平衡性调整 | 盾山降温</div>
+          <div class="cmq_post-text">英雄调整盾山一技能：普攻现在会被非英雄单位阻挡二技能：范围成长：175~200 175 ...<span class="cmq_post-more">全文</span></div>
+          <div class="cmq_fl-rounds">
+            <img src="images/cmq_follow_r1.jpg" alt="盾山" data-img>
+            <img src="images/cmq_follow_r2.jpg" alt="英雄调整" data-img>
+          </div>
+          <div class="cmq_post-actions">
+            <button class="cmq_post-act" data-act="分享"><svg><use href="#icon-a-fenxiangweifenxiang"></use></svg>分享<i class="cmq_act-num">2</i></button>
+            <button class="cmq_post-act" data-act="评论"><svg><use href="#cmq_comment"></use></svg>评论<i class="cmq_act-num">21</i></button>
+            <button class="cmq_post-act" data-act="赞"><svg><use href="#icon-good"></use></svg>赞<i class="cmq_act-num">98</i></button>
+          </div>
+        </article>
+      </div><!-- /feedFollow -->
+
+      <!-- 圈子频道 -->
+      <div id="feedCircle" hidden>
+        <!-- 发现圈子 -->
+        <div class="cmq_cir-head">
+          <h2>发现圈子</h2>
+          <button class="cmq_cir-more" id="btnCirMore">发现更多 &gt;</button>
+        </div>
+        <div class="cmq_cir-cards">
+          <img src="images/cmq_cir_diary.jpg" alt="日记圈" data-img class="cmq_cir-card">
+          <img src="images/cmq_cir_cos.jpg" alt="王者同人圈" data-img class="cmq_cir-card">
+        </div>
+
+        <!-- 热门推荐轮播 -->
+        <div class="cmq_cir-hothead"><h2>热门推荐</h2></div>
+        <div class="cmq_carousel cmq_cir-carousel" id="cirCarousel">
+          <div class="cmq_carousel-track" id="cirCarouselTrack">
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b1.jpg" alt="如果王者英雄有才艺"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b2.jpg" alt="王维-翠染春山"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b3.jpg" alt="弈星棋手游戏高光时刻"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b4.jpg" alt="S1存档段位成就"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b5.jpg" alt="S2更新倒计时打卡"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b6.jpg" alt="万象棋棋盘大赏"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b7.jpg" alt="万象速决玩法上线"></div>
+            <div class="cmq_carousel-slide"><img src="images/cmq_cir_b8.jpg" alt="无限王者团云生日快乐"></div>
+          </div>
+          <div class="cmq_carousel-dots" id="cirCarouselDots"></div>
+        </div>
+
+        <!-- 帖子 -->
+        <article class="cmq_post">
+          <div class="cmq_post-head">
+            <img class="cmq_post-avatar" src="images/cmq_cir_avatar.jpg" alt="半糖雾霾噗头像">
+            <div>
+              <div class="cmq_post-name">半糖雾霾噗</div>
+              <div class="cmq_cir-sub"><img class="cmq_cir-badge" src="images/cmq_cir_badge.png" alt="非凡王者"><span class="cmq_cir-time">34分钟前被回复</span></div>
+            </div>
+            <button class="cmq_cir-follow" id="btnFollowAuthor">关注</button>
+          </div>
+          <div class="cmq_cir-text">感觉我是皮肤最少的v9了 中间退了几年游</div>
+          <img class="cmq_cir-skins" src="images/cmq_cir_skins.jpg" alt="我的皮肤合集" data-img>
+          <div class="cmq_post-actions">
+            <button class="cmq_post-act" data-act="分享"><svg><use href="#icon-a-fenxiangweifenxiang"></use></svg>分享</button>
+            <button class="cmq_post-act" data-act="评论"><svg><use href="#cmq_comment"></use></svg>评论</button>
+            <button class="cmq_post-act" data-act="赞"><svg><use href="#icon-good"></use></svg>赞</button>
+          </div>
+        </article>
+      </div><!-- /feedCircle -->
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="cmq_home-nav">
+      <button class="cmq_nav-item cmq_nav-active" data-nav="首页"><svg><use href="#icon-a-500442931"></use></svg>首页</button>
+      <button class="cmq_nav-item" data-nav="聊天"><svg><use href="#icon-a-500443786"></use></svg>聊天</button>
+      <button class="cmq_nav-item" data-nav="放映"><svg><use href="#icon-a-500444327"></use></svg>放映</button>
+      <button class="cmq_nav-item" data-nav="游戏"><svg><use href="#icon-a-500445129"></use></svg>游戏</button>
+      <button class="cmq_nav-item" data-nav="我"><svg><use href="#icon-a-500445776"></use></svg>我</button>
+    </nav>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_home.js"></script>
+</body>
+</html>

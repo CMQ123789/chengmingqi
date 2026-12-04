@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
+  页面：聊天页（王者营地仿制）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#eef0f4">
+  <title>王者营地 - 聊天</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq-body cmq-body-chat">
+    <!-- 左侧栏 -->
+    <aside class="cmq_chat-rail">
+      <button class="cmq_chat-railbtn"><img src="images/cmq_chat_side_user.jpg" alt="我"></button>
+      <button class="cmq_chat-railbtn cmq_chat-railbtn--on"><img src="images/cmq_chat_side_bubble.jpg" alt="聊天"></button>
+      <button class="cmq_chat-railbtn"><img src="images/cmq_chat_side_compass.jpg" alt="发现"></button>
+      <button class="cmq_chat-railbtn cmq_chat-railbtn--plus">+</button>
+    </aside>
+
+    <!-- 主面板 -->
+    <main class="cmq_chat-panel">
+      <div class="cmq_chat-title">
+        <h2>聊天</h2>
+        <span class="cmq_chat-add"><img src="images/cmq_chat_add.jpg" alt="添加好友"></span>
+      </div>
+
+      <!-- 搜索框 -->
+      <div class="cmq_chat-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#a2a5ae" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.5 15.5 20 20"/></svg>
+        <input type="text" id="chatSearch" placeholder="搜索好友">
+      </div>
+
+      <!-- 快捷入口 -->
+      <div class="cmq_chat-quick">
+        <button class="cmq_chat-quickitem" data-name="评论"><svg class="cmq_chat-quickico"><use href="#cmq_comment"/></svg><span>评论</span></button>
+        <button class="cmq_chat-quickitem" data-name="赞"><svg class="cmq_chat-quickico"><use href="#icon-good"/></svg><span>赞</span></button>
+        <button class="cmq_chat-quickitem" data-name="@我的"><i class="cmq_chat-at">@</i><span>@我的</span></button>
+        <button class="cmq_chat-quickitem" data-name="好友申请"><img class="cmq_chat-quickimg" src="images/cmq_chat_friend.png" alt=""><span>好友申请</span></button>
+      </div>
+
+      <!-- 消息列表 -->
+      <ul class="cmq_chat-list" id="chatList"></ul>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="cmq_home-nav">
+      <button class="cmq_nav-item" data-nav="首页"><svg><use href="#icon-a-500442931"></use></svg>首页</button>
+      <button class="cmq_nav-item cmq_nav-active" data-nav="聊天"><svg><use href="#icon-a-500443786"></use></svg>聊天</button>
+      <button class="cmq_nav-item" data-nav="放映"><svg><use href="#icon-a-500444327"></use></svg>放映</button>
+      <button class="cmq_nav-item" data-nav="游戏"><svg><use href="#icon-a-500445129"></use></svg>游戏</button>
+      <button class="cmq_nav-item" data-nav="我"><svg><use href="#icon-a-500445776"></use></svg>我</button>
+    </nav>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_chat.js"></script>
+</body>
+</html>

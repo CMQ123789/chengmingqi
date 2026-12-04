@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
+  页面：英雄图鉴列表页（搜索 + 分类筛选 + 分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#12151c">
+  <title>王者营地 - 英雄图鉴</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_hl-body">
+    <!-- 顶部导航 -->
+    <header class="cmq_hl-nav">
+      <button class="cmq_hl-back" id="btnBack" aria-label="返回">&#8249;</button>
+      <h1>英雄图鉴</h1>
+      <span class="cmq_hl-navspace"></span>
+    </header>
+
+    <!-- 搜索框 -->
+    <div class="cmq_hl-search">
+      <input type="search" id="inputKeyword" placeholder="搜索英雄名称 / 称号" autocomplete="off">
+      <button id="btnSearch">搜索</button>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="cmq_hl-cats" id="catChips"></div>
+
+    <!-- 英雄网格（2列） -->
+    <div class="cmq_hl-grid" id="heroGrid"></div>
+    <p class="cmq_hl-empty cmq_hl-hide" id="emptyTip">没有找到符合条件的英雄～</p>
+
+    <!-- 分页 -->
+    <div class="cmq_hl-pager">
+      <button id="btnPrev" disabled>&#8249; 上一页</button>
+      <span id="pageInfo">第 1 / 1 页</span>
+      <button id="btnNext" disabled>下一页 &#8250;</button>
+    </div>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_heroes.js"></script>
+</body>
+</html>

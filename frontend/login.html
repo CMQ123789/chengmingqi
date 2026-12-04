@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<!-- 姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#dce8f4">
+  <title>王者营地 - 快捷登录</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <canvas id="cmqBg"></canvas>
+  <div class="cmq_body cmq_body-login">
+    <div class="cmq_login-main">
+      <button class="cmq_help-btn" id="btnHelp" aria-label="帮助">
+        <svg><use href="#cmq_help"></use></svg>
+      </button>
+
+      <!-- 快捷登录视图 -->
+      <div class="cmq_login-view cmq_view-active" id="viewQuick">
+        <img class="cmq_login-logo" src="images/cmq_logo.png" alt="王者营地Logo">
+
+        <div class="cmq_bind-label">王者绑定手机号</div>
+        <div class="cmq_bind-phone">130****8823</div>
+
+        <div class="cmq_avatar-wrap">
+          <img class="cmq_avatar-img" src="images/cmq_avatar.jpg" alt="头像">
+          <span class="cmq_avatar-badge"><svg><use href="#cmq_qq"></use></svg></span>
+        </div>
+
+        <button class="cmq_btn-gold cmq_btn-quick" id="btnQuickLogin">一键登录</button>
+
+        <div class="cmq_login-others">
+          <button class="cmq_circle-btn" data-third="qq" aria-label="QQ登录">
+            <svg><use href="#cmq_qq"></use></svg>
+          </button>
+          <button class="cmq_circle-btn" data-third="wechat" aria-label="微信登录">
+            <svg><use href="#cmq_wechat"></use></svg>
+          </button>
+          <button class="cmq_circle-btn" id="btnToPhone" aria-label="手机号登录">
+            <svg><use href="#cmq_phone"></use></svg>
+          </button>
+          <button class="cmq_circle-btn" data-third="more" aria-label="更多">
+            <svg><use href="#cmq_more"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手机号登录视图 -->
+      <div class="cmq_login-view" id="viewPhone">
+        <button class="cmq_back-btn" id="btnBack" aria-label="返回">
+          <svg><use href="#cmq_caret"></use></svg>
+        </button>
+
+        <h1 class="cmq_phone-title">王者绑定手机号登录</h1>
+        <p class="cmq_phone-sub">登录后可绑定已有的营地账号</p>
+
+        <div class="cmq_phone-form">
+          <div class="cmq_input-row">
+            <span class="cmq_input-prefix">+86</span>
+            <input type="tel" id="inputPhone" placeholder="请输入手机号" autocomplete="tel">
+          </div>
+          <div class="cmq_input-row">
+            <input type="tel" id="inputSms" placeholder="请输入验证码" autocomplete="one-time-code">
+            <button class="cmq_sms-btn" id="btnSms">获取验证码</button>
+          </div>
+          <button class="cmq_btn-gold cmq_btn-login" id="btnLogin">登录</button>
+          <p class="cmq_login-tip">未注册的手机号将自动创建营地账号</p>
+        </div>
+
+        <div class="cmq_login-others">
+          <button class="cmq_circle-btn" data-third="qq" aria-label="QQ登录">
+            <svg><use href="#cmq_qq"></use></svg>
+          </button>
+          <button class="cmq_circle-btn" data-third="wechat" aria-label="微信登录">
+            <svg><use href="#cmq_wechat"></use></svg>
+          </button>
+          <button class="cmq_circle-btn" data-third="more" aria-label="更多">
+            <svg><use href="#cmq_more"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js"></script>
+  <script src="js/cmq_bg.js"></script>
+  <script src="js/cmq_login.js"></script>
+</body>
+</html>
