@@ -30,8 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* 演示模式登录：返回演示用户并写入登录态（静态托管无后端，POST 会 405） */
+  function cmq_demo_login(nickname) {
+    const demoUser = (window.CMQ_DEMO && CMQ_DEMO.users[0]) || { id: 2, cmq_username: 'chengmingqi', cmq_nickname: '程茗琪', cmq_role: 0 };
+    if (nickname) demoUser = Object.assign({}, demoUser, { cmq_nickname: nickname });
+    cmq_store_set(cmq_token_key, 'demo-token-pages');
+    cmq_store_set(cmq_user_key, demoUser);
+    cmq_toast('登录成功（在线演示模式），正在进入营地…');
+    setTimeout(() => { location.href = 'home.html'; }, 900);
+  }
+
   /* 一键登录（演示：使用内置演示账号） */
   document.getElementById('btnQuickLogin').addEventListener('click', async () => {
+    if (window.cmq_is_demo) { cmq_demo_login(); return; }
     try {
       const data = await cmq_fetch('/api/user/login', {
         method: 'POST',
@@ -55,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnSms.addEventListener('click', () => {
     const phone = inputPhone.value.trim();
     if (!/^1[3-9]\d{9}$/.test(phone)) { cmq_toast('请输入正确的手机号'); return; }
+    if (window.cmq_is_demo) { cmq_toast('验证码已发送（在线演示码 246810）'); countdown(60); return; }
     cmq_fetch('/api/user/sms', { method: 'POST', body: JSON.stringify({ phone }) })
       .then(() => {
         cmq_toast('验证码已发送（演示码 246810）');
@@ -79,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sms = inputSms.value.trim();
     if (!/^1[3-9]\d{9}$/.test(phone)) { cmq_toast('请输入正确的手机号'); return; }
     if (!/^\d{4,6}$/.test(sms)) { cmq_toast('请输入验证码'); return; }
+    if (window.cmq_is_demo) { cmq_demo_login(); return; }
     try {
       const data = await cmq_fetch('/api/user/login', {
         method: 'POST',

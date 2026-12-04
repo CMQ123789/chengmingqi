@@ -25,6 +25,16 @@
     addRow('user', text);
     input.value = '';
     const typing = addTyping();
+    /* 演示模式：静态托管无法调用后端与大模型，返回本地演示回答 */
+    if (window.cmq_is_demo) {
+      setTimeout(() => {
+        typing.remove();
+        addRow('ai', cmq_demo_reply(text));
+        scrollBottom();
+      }, 700);
+      input.value = '';
+      return;
+    }
     try {
       /* cmq_fetch 已解析响应体并校验 code，直接返回 data */
       const data = await cmq_fetch('/api/ai/chat', {
@@ -40,6 +50,21 @@
     }
     typing.remove();
     scrollBottom();
+  }
+
+  /* 演示模式回答：按关键词匹配英雄要点，兜底为通用提示 */
+  function cmq_demo_reply(text) {
+    const t = (text || '').toLowerCase();
+    const heroes = (window.CMQ_DEMO && CMQ_DEMO.heroes) || [];
+    const hit = heroes.find(h => t.indexOf(h.cmq_name) >= 0 || (h.cmq_title && t.indexOf(h.cmq_title) >= 0));
+    if (hit) {
+      const skills = JSON.parse(hit.cmq_skills || '[]');
+      return hit.cmq_name + '（' + hit.cmq_title + '）：' + hit.cmq_description +
+        ' 核心技能：' + skills.map(s => s.name + '——' + s.desc).join('；');
+    }
+    if (/出装|装备/.test(t)) return '出装思路：前期以核心输出装为主，中期补防御保命，后期根据对方阵容灵活调整。你可以问我具体英雄，比如"貂蝉怎么出装"。';
+    if (/你好|hi|hello|你是/.test(t)) return '你好，我是营地AI助手（在线演示模式）。想聊英雄玩法可以问我"曹操怎么玩"、"貂蝉出装"这类问题～';
+    return '在线演示模式下我只会回答英雄相关的问题哦，比如"后羿怎么玩"、"兰陵王出装"。完整版AI助手请本地运行项目体验～';
   }
 
   /* 首次提问后隐藏欢迎区，切换为对话视图 */
