@@ -51,3 +51,40 @@ function cmq_toast(msg, duration = 2200) {
     setTimeout(() => t.remove(), 320);
   }, duration);
 }
+
+/* ---------- 在线演示模式：静态托管(github.io / gitee.com)或 ?demo=1 时启用 ---------- */
+(function () {
+  window.cmq_is_demo = false;
+  try {
+    const host = location.hostname || '';
+    const force = new URLSearchParams(location.search).get('demo') === '1';
+    window.cmq_is_demo = force || /github\.io$/i.test(host) || /(^|\.)gitee\.com$/i.test(host);
+  } catch (e) { console.error('[cmq] 演示模式判定失败:', e.message); }
+
+  /* 预加载演示数据（document.write 同步注入，保证页面脚本执行前 CMQ_DEMO 已就绪） */
+  if (window.cmq_is_demo) {
+    document.write('<script src="js/cmq_demo_data.js"><\/script>');
+    console.log('[cmq] 在线演示模式已开启（使用静态数据渲染）');
+  }
+
+  /* 页面顶部演示横幅：已存在则复用，不重复注入 */
+  if (window.cmq_is_demo && !window.cmq_demo_banner) {
+    const bar = document.createElement('div');
+    bar.id = 'cmq_demo_banner';
+    bar.setAttribute('style', 'position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(15,18,26,.78);color:#b8c0ce;font-size:11px;line-height:16px;padding:3px 8px;text-align:center;pointer-events:none;');
+    bar.textContent = '在线演示模式 - 静态数据，完整功能请本地运行';
+    const cmq_mount_banner = () => {
+      if (!document.getElementById('cmq_demo_banner')) document.body.appendChild(bar);
+    };
+    if (document.body) cmq_mount_banner();
+    else document.addEventListener('DOMContentLoaded', cmq_mount_banner);
+    window.cmq_demo_banner = bar;
+  }
+})();
+
+/* 演示数据兜底提示：每次页面加载只提示一次「在线演示模式」 */
+function cmq_demo_toast_once() {
+  if (cmq_demo_toast_once._shown) return;
+  cmq_demo_toast_once._shown = true;
+  cmq_toast('在线演示模式');
+}

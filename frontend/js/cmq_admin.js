@@ -60,14 +60,72 @@
     }
   };
 
-  const state = { entity: 'heroes', keyword: '', page: 1, pageSize: 10, total: 0, charts: [] };
+  const state = { entity: 'heroes', keyword: '', page: 1, pageSize: 10, total: 0, charts: [], demoUsed: false };
   const $ = id => document.getElementById(id);
+
+  /* ---------- 演示模式：CMQ_DEMO 内存数据（克隆一份供增删改） ---------- */
+  const demoState = { heroes: [], news: [], users: [] };
+  function demoIsOn() { return (window.cmq_is_demo || state.demoUsed) && !!window.CMQ_DEMO; }
+  function demoCloneEntities() {
+    if (demoState.heroes.length) return;
+    const cp = v => JSON.parse(JSON.stringify(v));
+    demoState.heroes = cp(window.CMQ_DEMO.heroes);
+    demoState.news = cp(window.CMQ_DEMO.news);
+    demoState.users = cp(window.CMQ_DEMO.users);
+    console.log('[cmq-admin] 演示数据已载入内存:', demoState);
+  }
+  /* 演示模式仪表盘：基于内存数组实时统计（新增/删除后图表同步变化） */
+  function demoOverview() {
+    demoCloneEntities();
+    const base = window.CMQ_DEMO.overview;
+    const byCategory = window.CMQ_DEMO.categories.map(c => ({
+      name: c.cmq_name,
+      value: demoState.heroes.filter(h => h.cmq_category_id === c.id).length
+    }));
+    const topHeroes = demoState.heroes.slice()
+      .sort((a, b) => b.cmq_popularity - a.cmq_popularity).slice(0, 8)
+      .map(h => ({ name: h.cmq_name, value: h.cmq_popularity }));
+    const hotNews = demoState.news.slice()
+      .sort((a, b) => b.cmq_views - a.cmq_views).slice(0, 8)
+      .map(n => ({ name: n.cmq_title, value: n.cmq_views }));
+    const views = demoState.news.reduce((s, n) => s + (Number(n.cmq_views) || 0), 0);
+    return { users: demoState.users.length, heroes: demoState.heroes.length, news: demoState.news.length, favs: base.favs, views, byCategory, topHeroes, hotNews };
+  }
+  /* 演示模式表格：客户端关键字过滤 + 分页 */
+  function demoFilterPage(ent) {
+    demoCloneEntities();
+    const kw = state.keyword.toLowerCase();
+    const src = demoState[state.entity] || [];
+    const list = src.filter(row => !kw || ent.cols.some(c => String(row[c.key] ?? '').toLowerCase().indexOf(kw) >= 0));
+    const total = list.length;
+    const totalPages = Math.max(Math.ceil(total / state.pageSize), 1);
+    const page = Math.min(Math.max(state.page, 1), totalPages);
+    state.page = page;
+    const start = (page - 1) * state.pageSize;
+    return { list: list.slice(start, start + state.pageSize), total, page };
+  }
+  /* 演示模式登录成功（不请求后端） */
+  function demoLoginSuccess() {
+    const user = { id: 1, cmq_username: 'admin', cmq_nickname: '管理员', cmq_phone: '13800000001', cmq_role: 1, role: 1 };
+    cmq_store_set('cmq_token', 'demo-token-admin');
+    cmq_store_set('cmq_user', user);
+    state.demoUsed = true;
+    $('admWho').textContent = '管理员：' + user.cmq_nickname;
+    enterMain();
+  }
 
   /* ---------- 登录 ---------- */
   async function adminLogin() {
     const username = $('admUser').value.trim();
     const password = $('admPwd').value;
     if (!username || !password) return cmq_toast('请输入账号和密码');
+    if (window.cmq_is_demo) {
+      if (username === 'admin' && password === 'admin123') {
+        console.log('[cmq-admin] 演示模式登录: admin');
+        return demoLoginSuccess();
+      }
+      return cmq_toast('演示模式仅支持 admin/admin123');
+    }
     try {
       const data = await cmq_fetch('/api/user/login', {
         method: 'POST',
@@ -84,6 +142,10 @@
       enterMain();
     } catch (e) {
       console.error('[cmq-admin] 登录失败:', e.message);
+      if (window.CMQ_DEMO && username === 'admin' && password === 'admin123') {
+        cmq_demo_toast_once();
+        return demoLoginSuccess();
+      }
       cmq_toast(e.message);
     }
   }
@@ -105,22 +167,37 @@
   ];
 
   async function loadOverview() {
+    if (demoIsOn()) {
+      const d = demoOverview();
+      console.log('[cmq-admin] 仪表盘数据(演示):', d);
+      return renderOverview(d);
+    }
     try {
       const d = await cmq_fetch('/api/admin/overview');
       console.log('[cmq-admin] 仪表盘数据:', d);
-      const box = $('statCards');
-      box.innerHTML = '';
-      STAT_ITEMS.forEach(it => {
-        const div = document.createElement('div');
-        div.className = 'cmq_adm-card';
-        div.innerHTML = `<b>${d[it.key]}</b><span>${it.label}</span>`;
-        box.appendChild(div);
-      });
-      renderCharts(d);
+      renderOverview(d);
     } catch (e) {
       console.error('[cmq-admin] 仪表盘加载失败:', e.message);
+      if (window.CMQ_DEMO) {
+        state.demoUsed = true;
+        cmq_demo_toast_once();
+        return renderOverview(demoOverview());
+      }
       cmq_toast('仪表盘加载失败：' + e.message);
     }
+  }
+
+  /* 渲染仪表盘（接口数据 / 演示数据共用） */
+  function renderOverview(d) {
+    const box = $('statCards');
+    box.innerHTML = '';
+    STAT_ITEMS.forEach(it => {
+      const div = document.createElement('div');
+      div.className = 'cmq_adm-card';
+      div.innerHTML = `<b>${d[it.key]}</b><span>${it.label}</span>`;
+      box.appendChild(div);
+    });
+    renderCharts(d);
   }
 
   function renderCharts(d) {
@@ -171,36 +248,49 @@
 
   async function loadTable() {
     const ent = currentEntity();
+    if (demoIsOn()) {
+      console.log('[cmq-admin] 列表数据(演示):', state.entity);
+      return renderTable(ent, demoFilterPage(ent));
+    }
     const qs = `?keyword=${encodeURIComponent(state.keyword)}&page=${state.page}&pageSize=${state.pageSize}`;
     try {
       const data = await cmq_fetch(ent.api + qs);
       console.log('[cmq-admin] 列表数据:', state.entity, data);
-      state.total = data.total;
-
-      $('theadRow').innerHTML = '<tr>' + ent.cols.map(c => `<th>${c.label}</th>`).join('')
-        + (ent.addable ? '<th>操作</th>' : '<th>操作</th>') + '</tr>';
-
-      const tbody = $('tbodyRow');
-      tbody.innerHTML = '';
-      data.list.forEach(row => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = ent.cols.map(c => `<td>${(c.fmt ? c.fmt(row[c.key]) : row[c.key]) ?? ''}</td>`).join('')
-          + `<td class="cmq_adm-ops">
-              ${ent.addable ? `<button data-act="edit" data-id="${row.id}">编辑</button>` : ''}
-              <button data-act="del" data-id="${row.id}" class="cmq_adm-btn-del">删除</button>
-            </td>`;
-        tbody.appendChild(tr);
-      });
-      $('admEmpty').classList.toggle('cmq_adm-hide', data.list.length > 0);
-
-      const totalPages = Math.max(Math.ceil(data.total / state.pageSize), 1);
-      $('pageInfo').textContent = `第 ${data.page} / ${totalPages} 页 · 共 ${data.total} 条`;
-      $('btnPrev').disabled = data.page <= 1;
-      $('btnNext').disabled = data.page >= totalPages;
+      renderTable(ent, data);
     } catch (e) {
       console.error('[cmq-admin] 列表加载失败:', e.message);
+      if (window.CMQ_DEMO) {
+        state.demoUsed = true;
+        cmq_demo_toast_once();
+        return renderTable(ent, demoFilterPage(ent));
+      }
       cmq_toast('列表加载失败：' + e.message);
     }
+  }
+
+  /* 渲染表格（接口数据 / 演示数据共用，data: {list,total,page}） */
+  function renderTable(ent, data) {
+    state.total = data.total;
+    $('theadRow').innerHTML = '<tr>' + ent.cols.map(c => `<th>${c.label}</th>`).join('')
+      + (ent.addable ? '<th>操作</th>' : '<th>操作</th>') + '</tr>';
+
+    const tbody = $('tbodyRow');
+    tbody.innerHTML = '';
+    data.list.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = ent.cols.map(c => `<td>${(c.fmt ? c.fmt(row[c.key]) : row[c.key]) ?? ''}</td>`).join('')
+        + `<td class="cmq_adm-ops">
+            ${ent.addable ? `<button data-act="edit" data-id="${row.id}">编辑</button>` : ''}
+            <button data-act="del" data-id="${row.id}" class="cmq_adm-btn-del">删除</button>
+          </td>`;
+      tbody.appendChild(tr);
+    });
+    $('admEmpty').classList.toggle('cmq_adm-hide', data.list.length > 0);
+
+    const totalPages = Math.max(Math.ceil(data.total / state.pageSize), 1);
+    $('pageInfo').textContent = `第 ${data.page} / ${totalPages} 页 · 共 ${data.total} 条`;
+    $('btnPrev').disabled = data.page <= 1;
+    $('btnNext').disabled = data.page >= totalPages;
   }
 
   /* ---------- 新增 / 编辑弹窗 ---------- */
@@ -237,6 +327,27 @@
       body[f.key] = f.type === 'number' ? (parseInt(v) || 0) : v;
     });
     if (missing) return cmq_toast('请填写带 * 的必填项');
+    /* 演示模式：仅修改内存数组，不请求后端 */
+    if (demoIsOn()) {
+      demoCloneEntities();
+      if (editingId) {
+        const row = demoState[state.entity].find(x => String(x.id) === String(editingId));
+        if (row) Object.assign(row, body);
+        console.log('[cmq-admin] 演示模式编辑:', state.entity, row);
+      } else {
+        const seq = state.entity === 'heroes' ? 'heroes' : 'news';
+        const newId = Math.max.apply(null, demoState[seq].map(x => x.id).concat([0])) + 1;
+        const row = Object.assign({ id: newId }, body);
+        if (state.entity === 'news') { row.cmq_views = 0; row.cmq_created_at = '2026-12-04 12:00:00'; }
+        demoState[seq].push(row);
+        console.log('[cmq-admin] 演示模式新增:', seq, row);
+      }
+      cmq_toast('演示模式：操作不会保存');
+      $('admMask').classList.add('cmq_adm-hide');
+      loadTable();
+      loadOverview();
+      return;
+    }
     try {
       if (editingId) {
         await cmq_fetch(ent.api + '/' + editingId, { method: 'PUT', body: JSON.stringify(body) });
@@ -257,6 +368,18 @@
   /* ---------- 删除 ---------- */
   async function deleteRow(id) {
     if (!confirm('确认删除 ID 为 ' + id + ' 的记录？删除后不可恢复。')) return;
+    /* 演示模式：仅修改内存数组，不请求后端 */
+    if (demoIsOn()) {
+      demoCloneEntities();
+      const arr = demoState[state.entity];
+      const idx = arr.findIndex(x => String(x.id) === String(id));
+      if (idx >= 0) arr.splice(idx, 1);
+      console.log('[cmq-admin] 演示模式删除:', state.entity, id, '剩余', arr.length, '条');
+      cmq_toast('演示模式：操作不会保存');
+      loadTable();
+      loadOverview();
+      return;
+    }
     try {
       await cmq_fetch(currentEntity().api + '/' + id, { method: 'DELETE' });
       cmq_toast('删除成功');
@@ -314,6 +437,14 @@
   });
 
   async function findRowAndEdit(id) {
+    /* 演示模式：直接从内存数组取行 */
+    if (demoIsOn()) {
+      demoCloneEntities();
+      const row = demoState[state.entity].find(x => String(x.id) === String(id));
+      console.log('[cmq-admin] 演示模式取编辑行:', state.entity, row);
+      if (row) openModal(row);
+      return;
+    }
     try {
       const data = await cmq_fetch(currentEntity().api + `?page=1&pageSize=50`);
       const row = data.list.find(x => String(x.id) === String(id));
