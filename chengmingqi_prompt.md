@@ -65,3 +65,4 @@
 2026-12-02 | 现在在不改变现有代码实现样式的基础上，把你能完善的完善（对照指导书补齐：16张英雄占位图、注册接口与注册页、英雄图鉴列表页与详情页、后台管理页（管理员登录+ECharts仪表盘+三实体CRUD）、cmq_role字段迁移、数据库导出SQL、入口页链接） | GLM-5.3-Flash
 2026-12-02 | 这个软件没有注册页面，把这个删掉（删除 register.html 与 cmq_register.js，移除入口页链接） | GLM-5.3-Flash
 2026-12-02 | sk-aniqtwpvbmivdncajpjcgkvwucavzhcxfbuobekgibcvqgrb这是我的API密钥（配置硅基流动真实大模型到AI对话接口） | GLM-5.3-Flash
+2026-12-04 | 把这个上传github（初始化git仓库并推送到CMQ123789/chengmingqi） | GLM-5.3-Flash
