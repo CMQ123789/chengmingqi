@@ -1,7 +1,8 @@
 ﻿<!DOCTYPE html>
 <!--
-  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
-  页面：后台管理（管理员登录 + ECharts 仪表盘 + 英雄/资讯/用户 三实体 CRUD）
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  页面：后台管理·仪表盘（管理员登录 + 统计卡片 + ECharts 图表）
+  数据管理（三实体增删改查）在 admin_manage.html，登录后可点击按钮进入
 -->
 <html lang="zh-CN">
 <head>
@@ -28,11 +29,12 @@
       </div>
     </div>
 
-    <!-- ===== 主视图 ===== -->
+    <!-- ===== 仪表盘视图 ===== -->
     <div class="cmq_adm-main cmq_adm-hide" id="viewMain">
       <header class="cmq_adm-head">
         <h1>王者营地 · 后台管理</h1>
         <span id="admWho" class="cmq_adm-who"></span>
+        <button id="btnManage" class="cmq_adm-btn-add">数据管理 &#8594;</button>
         <button id="btnLogout" class="cmq_adm-logout">退出登录</button>
       </header>
 
@@ -45,44 +47,6 @@
         <div class="cmq_adm-chart"><h2>英雄人气 TOP8</h2><div id="chartBarHero"></div></div>
         <div class="cmq_adm-chart"><h2>资讯浏览 TOP8</h2><div id="chartBarNews"></div></div>
       </section>
-
-      <!-- 实体管理 -->
-      <section class="cmq_adm-panel">
-        <div class="cmq_adm-tabs">
-          <button class="cmq_adm-tab cmq_adm-tab-on" data-entity="heroes">英雄管理</button>
-          <button class="cmq_adm-tab" data-entity="news">资讯管理</button>
-          <button class="cmq_adm-tab" data-entity="users">用户管理</button>
-        </div>
-        <div class="cmq_adm-toolbar">
-          <input type="search" id="admKeyword" placeholder="搜索关键字…">
-          <button id="btnSearch">搜索</button>
-          <button id="btnAdd" class="cmq_adm-btn-add">+ 新增</button>
-        </div>
-        <div class="cmq_adm-tablewrap">
-          <table class="cmq_adm-table">
-            <thead id="theadRow"></thead>
-            <tbody id="tbodyRow"></tbody>
-          </table>
-          <p class="cmq_adm-empty cmq_adm-hide" id="admEmpty">暂无数据</p>
-        </div>
-        <div class="cmq_adm-pager">
-          <button id="btnPrev" disabled>&#8249; 上一页</button>
-          <span id="pageInfo">第 1 / 1 页</span>
-          <button id="btnNext" disabled>下一页 &#8250;</button>
-        </div>
-      </section>
-    </div>
-
-    <!-- 新增/编辑弹窗 -->
-    <div class="cmq_adm-mask cmq_adm-hide" id="admMask">
-      <div class="cmq_adm-modal">
-        <h2 id="modalTitle">新增</h2>
-        <div id="modalFields" class="cmq_adm-fields"></div>
-        <div class="cmq_adm-modalbtns">
-          <button id="btnModalCancel">取消</button>
-          <button id="btnModalSave" class="cmq_adm-btn-add">保存</button>
-        </div>
-      </div>
     </div>
   </div>
 
