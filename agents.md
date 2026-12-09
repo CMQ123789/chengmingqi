@@ -40,3 +40,8 @@
 - 快捷登录页底部「手机」图标 → 手机号验证码登录视图；短信验证码演示环境固定为 246810。
 - 营地AI：/api/ai/chat 支持上下文对话，配置大模型 apiKey 后调用真实模型。
 - 后台管理要求：三实体 CRUD + 搜索分页 + ECharts 仪表盘（读取真实数据），ECharts 使用本地 lib/echarts.min.js。
+- 后台接口安全（2026-12-09 起）：/api/admin/* 全部接口必须经过管理员鉴权中间件
+  （cmq_routes.js 的 cmq_admin_auth），校验请求头 Authorization: Bearer <token>，
+  要求 token 在 cmq_tokens 表中未过期且对应账号 cmq_role=1；
+  未登录 / token伪造或过期 / 普通用户一律返回 HTTP 401 {code:1}。
+  新增后台接口时必须同样挂在该中间件之后，禁止裸露。
