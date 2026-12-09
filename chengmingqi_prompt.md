@@ -67,3 +67,5 @@
 2026-12-02 | sk-aniqtwpvbmivdncajpjcgkvwucavzhcxfbuobekgibcvqgrb这是我的API密钥（配置硅基流动真实大模型到AI对话接口） | GLM-5.3-Flash
 2026-12-04 | 把这个上传github（初始化git仓库并推送到CMQ123789/chengmingqi） | GLM-5.3-Flash
 2026-12-04 | 老师要求把后台管理拆成两个页面：上面一页是仪表盘（统计卡片+ECharts图表），下面增删改查拆成单独一页，入口都是后台管理，仪表盘页添加进入管理页的按钮 | GLM-5.3-Flash
+
+2026-12-09 | 老师要求后台管理接口未登录必须被拦截，给 /api/admin/* 加管理员鉴权中间件（token+role 校验），实测无token/伪造/普通用户均401，管理员正常 | GLM-5.3-Flash

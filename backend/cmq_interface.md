@@ -42,3 +42,8 @@
 
 修改时间：2026-12-02（新增注册接口，登录响应补充 role 字段）
 | /api/ai/chat（修改） | POST | 配置真实大模型后调用硅基流动 Qwen/Qwen2.5-7B-Instruct（apiKey 在 .env：AI_API_KEY/AI_BASE_URL/AI_MODEL），仍支持 history 多轮上下文 | `{"code":0,"msg":"ok","data":{"reply":"曹操玩法建议：...(真实模型回复)"}}` | 2026-12-02 |
+### 2026-12-09 后台接口鉴权拦截（安全加固）
+- 拦截规则：/api/admin/* 全部接口需请求头 Authorization: Bearer <token>
+- 校验逻辑：token 存在且未过期（cmq_tokens.cmq_expires_at > NOW()）且对应账号 cmq_role=1
+- 未登录/伪造/过期/普通用户 → HTTP 401 {code:1, msg:'未登录，禁止访问管理接口'}
+- 实测：无token 401；伪造token 401；admin登录后访问 200；普通用户token 401 | 修改时间 2026-12-09
