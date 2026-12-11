@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2025-01-15 | 大模型：GLM
+  页面：放映页（王者营地仿制）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#16171d">
+  <title>王者营地 - 放映</title>
+  <link rel="icon" href="images/cmq-logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq-body cmq-body-play">
+    <!-- 顶部直播画面 -->
+    <div class="cmq_play-video">
+      <img src="images/cmq_play_live.jpg" alt="直播画面">
+      <button class="cmq_play-mute" id="btnMute" aria-label="静音">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3l2.6-2.6-1.1-1.1L15.4 10.9 12.8 8.3l-1.1 1.1 2.6 2.6-2.6 2.6 1.1 1.1 2.6-2.6 2.6 2.6 1.1-1.1L16.5 12z"/></svg>
+      </button>
+    </div>
+
+    <!-- 频道Tab -->
+    <div class="cmq_play-tabs" id="playTabs">
+      <span class="cmq_play-tab cmq_play-tab--on">精选</span>
+      <span class="cmq_play-tab">赛事</span>
+      <span class="cmq_play-tab">直播</span>
+      <span class="cmq_play-tab">观战</span>
+      <span class="cmq_play-tab">剧集</span>
+    </div>
+
+    <!-- 卡片列表 -->
+    <div class="cmq_play-list">
+
+      <div class="cmq_play-card cmq_play-card--gold">
+        <img class="cmq_play-cover" src="images/cmq_play_b1.jpg" alt="2026KPL年度总决赛">
+        <div class="cmq_play-info">
+          <h3>2026KPL年度总决赛<br>精彩回顾</h3>
+          <button class="cmq_play-gobtn">去直播间</button>
+        </div>
+      </div>
+
+      <div class="cmq_play-card">
+        <img class="cmq_play-cover" src="images/cmq_play_b2.jpg" alt="KPL奇妙日成都站">
+        <div class="cmq_play-info">
+          <h3>KPL奇妙日成都站老乡杯</h3>
+          <span class="cmq_play-link">去直播间 ›</span>
+        </div>
+      </div>
+
+      <div class="cmq_play-card">
+        <img class="cmq_play-cover" src="images/cmq_play_b3.jpg" alt="是王者啊第六季">
+        <div class="cmq_play-info">
+          <h3>是王者啊第六季</h3>
+          <span class="cmq_play-date">07-30 更新</span>
+          <span class="cmq_play-tag">学长驾到请指教</span>
+        </div>
+      </div>
+
+      <div class="cmq_play-card">
+        <img class="cmq_play-cover" src="images/cmq_play_b4.jpg" alt="2026冬季新秀训练营">
+        <div class="cmq_play-info">
+          <h3>2026冬季新秀训练营</h3>
+          <span class="cmq_play-link">选秀信息 ›</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="cmq_home-nav">
+      <button class="cmq_nav-item" data-nav="首页"><svg><use href="#icon-a-500442931"></use></svg>首页</button>
+      <button class="cmq_nav-item" data-nav="聊天"><svg><use href="#icon-a-500443786"></use></svg>聊天</button>
+      <button class="cmq_nav-item cmq_nav-active" data-nav="放映"><svg><use href="#icon-a-500444327"></use></svg>放映</button>
+      <button class="cmq_nav-item" data-nav="游戏"><svg><use href="#icon-a-500445129"></use></svg>游戏</button>
+      <button class="cmq_nav-item" data-nav="我"><svg><use href="#icon-a-500445776"></use></svg>我</button>
+    </nav>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js?v=3"></script>
+  <script src="js/cmq_play.js"></script>
+</body>
+</html>

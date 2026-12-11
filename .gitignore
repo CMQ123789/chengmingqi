@@ -22,3 +22,8 @@ bin-release/
 
 # node 依赖目录（server.js 零依赖，无需入库）（程茗琪 2026-11-18）
 node_modules/
+
+# 三级项目（王者营地）忽略规则
+.uploads/
+Thumbs.db
+Desktop.ini

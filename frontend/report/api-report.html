@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>接口测试报告 - 王者营地三级项目</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f5f6fa; margin: 0; padding: 24px; color: #222; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .meta b { color: #c9a44a; }
+  .stat { display: inline-block; margin: 0 10px 14px 0; padding: 6px 14px; border-radius: 20px; font-size: 13px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .stat b { font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); font-size: 12.5px; }
+  th { background: #2b2f3a; color: #fff; padding: 8px 6px; font-weight: 600; white-space: nowrap; }
+  td { border-bottom: 1px solid #ececec; padding: 7px 6px; vertical-align: top; }
+  tr:hover td { background: #fafbfc; }
+  td.c { text-align: center; white-space: nowrap; }
+  .m { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; color: #fff; font-weight: bold; }
+  .m.GET { background: #4a90d9; } .m.POST { background: #4aa96c; } .m.PUT { background: #e0a53a; } .m.DELETE { background: #d95a4a; }
+  code { background: #f0f2f5; padding: 1px 5px; border-radius: 3px; font-size: 11.5px; }
+  .json { font-family: Consolas, monospace; font-size: 11px; color: #555; word-break: break-all; max-width: 340px; }
+  .ok { color: #2e9e5b; font-weight: bold; } .ng { color: #d9443a; font-weight: bold; }
+  .foot { margin-top: 14px; font-size: 12px; color: #888; text-align: center; }
+</style></head><body><div class="wrap">
+  <h1>王者营地项目 —— 接口测试报告</h1>
+  <div class="meta">姓名：<b>程茗琪</b>｜学号：<b>24002120212</b>｜服务地址：http://localhost:8212（Express + MySQL，统一响应格式 {code, msg, data}）｜测试时间：2026/12/4 14:20:03</div>
+  <div class="stat">测试总数 <b>22</b></div>
+  <div class="stat">通过 <b style="color:#2e9e5b">22</b></div>
+  <div class="stat">失败 <b style="color:#d9443a">0</b></div>
+  <table>
+    <tr><th>#</th><th>测试项</th><th>方法</th><th>接口路径</th><th>请求参数</th><th>响应结果（节选）</th><th>结果</th></tr>
+    
+    <tr>
+      <td class="c">1</td>
+      <td><b>短信验证码</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/user/sms</code></td>
+      <td class="json">{
+ "phone": "13012348823"
+}</td>
+      <td class="json">{"code":0,"msg":"验证码已发送（演示环境固定为246810）","data":{"demoCode":"246810"}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">2</td>
+      <td><b>账号密码登录</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/user/login</code></td>
+      <td class="json">{
+ "username": "chengmingqi",
+ "password": "cm123456"
+}</td>
+      <td class="json">{"code":0,"msg":"登录成功","data":{"token":"87a1dd1ae0c44c6f8a51f8badd287c45","user":{"id":2,"username":"chengmingqi","nickname":"程茗琪","avatar":"cmq_avatar.jpg","phone":"13012348823","role":0}}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">3</td>
+      <td><b>管理员登录(role=1)</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/user/login</code></td>
+      <td class="json">{
+ "username": "admin",
+ "password": "admin123"
+}</td>
+      <td class="json">{"code":0,"msg":"登录成功","data":{"token":"4f5384169c644bd8aef79bbdf2dd32d3","user":{"id":1,"username":"admin","nickname":"管理员","avatar":"","phone":"13800000001","role":1}}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">4</td>
+      <td><b>分类列表</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/categories</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":[{"id":1,"cmq_name":"对抗路","cmq_icon":"sword","cmq_sort":1},{"id":2,"cmq_name":"中路","cmq_icon":"magic","cmq_sort":2},{"id":3,"cmq_name":"发育路","cmq_icon":"bow","cmq_sort":3},{"id":4,"cmq_name":"游走","cmq_icon":"shield","cmq_sort":4},{"id":5,"cmq_name":"打野","cmq_icon":"blade","cmq_sort":5},{"id":6,"cmq_name":"辅助","cmq_icon":"heart","cmq_sort":6},{"id":7,"cmq_name":"赛事","cmq_icon":"trophy","cmq</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">5</td>
+      <td><b>英雄列表(分页)</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/heroes?page=1&amp;pageSize=5</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":16,"page":1,"pageSize":5,"list":[{"id":4,"cmq_category_id":2,"cmq_name":"貂蝉","cmq_title":"绝世舞姬","cmq_image":"cmq_hero_diaochan.jpg","cmq_difficulty":5,"cmq_popularity":90,"cmq_description":"绝世舞姬，依靠大招范围内反复位移与真伤花舞收割战场。","cmq_skills":"[{\"name\":\"绽放舞步\",\"desc\":\"位移并抛出花球\"},{\"name\":\"芬芳力场\",\"desc\":\"展开舞域持续造成真实伤害\"},{\"name\":\"绝舞\",\"desc\":\"刷新位移强化机动\"}]","category_name":"中路"}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">6</td>
+      <td><b>英雄关键字搜索</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/heroes?keyword=%E8%B2%82%E8%9D%89</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":1,"page":1,"pageSize":10,"list":[{"id":4,"cmq_category_id":2,"cmq_name":"貂蝉","cmq_title":"绝世舞姬","cmq_image":"cmq_hero_diaochan.jpg","cmq_difficulty":5,"cmq_popularity":90,"cmq_description":"绝世舞姬，依靠大招范围内反复位移与真伤花舞收割战场。","cmq_skills":"[{\"name\":\"绽放舞步\",\"desc\":\"位移并抛出花球\"},{\"name\":\"芬芳力场\",\"desc\":\"展开舞域持续造成真实伤害\"},{\"name\":\"绝舞\",\"desc\":\"刷新位移强化机动\"}]","category_name":"中路"}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">7</td>
+      <td><b>英雄分类筛选</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/heroes?category=2</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":3,"page":1,"pageSize":10,"list":[{"id":4,"cmq_category_id":2,"cmq_name":"貂蝉","cmq_title":"绝世舞姬","cmq_image":"cmq_hero_diaochan.jpg","cmq_difficulty":5,"cmq_popularity":90,"cmq_description":"绝世舞姬，依靠大招范围内反复位移与真伤花舞收割战场。","cmq_skills":"[{\"name\":\"绽放舞步\",\"desc\":\"位移并抛出花球\"},{\"name\":\"芬芳力场\",\"desc\":\"展开舞域持续造成真实伤害\"},{\"name\":\"绝舞\",\"desc\":\"刷新位移强化机动\"}]","category_name":"中路"}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">8</td>
+      <td><b>英雄详情(URL传参)</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/heroes/4</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"id":4,"cmq_category_id":2,"cmq_name":"貂蝉","cmq_title":"绝世舞姬","cmq_image":"cmq_hero_diaochan.jpg","cmq_difficulty":5,"cmq_popularity":90,"cmq_description":"绝世舞姬，依靠大招范围内反复位移与真伤花舞收割战场。","cmq_skills":"[{\"name\":\"绽放舞步\",\"desc\":\"位移并抛出花球\"},{\"name\":\"芬芳力场\",\"desc\":\"展开舞域持续造成真实伤害\"},{\"name\":\"绝舞\",\"desc\":\"刷新位移强化机动\"}]","category_name":"中路"}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">9</td>
+      <td><b>资讯列表(分页)</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/news?page=1&amp;pageSize=3</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":8,"page":1,"pageSize":3,"list":[{"id":1,"cmq_title":"曹操新皮肤「乱世枭雄」爆料","cmq_cover":"cmq_banner1.jpg","cmq_summary":"传说品质限定，首周享折扣","cmq_author":"营地爆料君","cmq_views":15232,"cmq_created_at":"2026-12-02T06:50:58.000Z"},{"id":2,"cmq_title":"王者荣耀世界S2体验服招募开启","cmq_cover":"cmq_banner4.jpg","cmq_summary":"填写问卷即可报名","cmq_author":"营地快讯","cmq_views":9820,"cmq_created_at":"2026-12-02T06:50:58.000Z</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">10</td>
+      <td><b>资讯详情</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/news/1</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"id":1,"cmq_title":"曹操新皮肤「乱世枭雄」爆料","cmq_cover":"cmq_banner1.jpg","cmq_summary":"传说品质限定，首周享折扣","cmq_content":"据营地爆料，曹操新皮肤乱世枭雄为传说品质限定，附带全新击杀特效与专属语音，上线首周参与活动可享折扣价。","cmq_author":"营地爆料君","cmq_views":15232,"cmq_created_at":"2026-12-02T06:50:58.000Z"}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">11</td>
+      <td><b>AI真实大模型对话</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/ai/chat</code></td>
+      <td class="json">{
+ "message": "一句话介绍赵云"
+}</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"reply":"赵云是一位 histórico 的坦克兼战士英雄，以其高强度的单挑能力和大招的控制效果著称。"}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">12</td>
+      <td><b>后台仪表盘统计</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/admin/overview</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"users":10,"heroes":16,"news":8,"favs":8,"views":"94631","byCategory":[{"name":"对抗路","value":3},{"name":"中路","value":3},{"name":"发育路","value":3},{"name":"游走","value":3},{"name":"打野","value":3},{"name":"辅助","value":1},{"name":"赛事","value":0},{"name":"活动","value":0}],"topHeroes":[{"name":"貂蝉","value":90},{"name":"曹操","value":88},{"name":"孙尚香","value":86},{"name":"吕布","value":85},{"name":"兰陵</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">13</td>
+      <td><b>后台英雄列表</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/admin/heroes?page=1&amp;pageSize=4</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":16,"page":1,"pageSize":4,"list":[{"id":1,"cmq_category_id":1,"cmq_name":"曹操","cmq_title":"枭雄","cmq_image":"cmq_hero_caocao.jpg","cmq_difficulty":4,"cmq_popularity":88,"cmq_description":"乱世枭雄，依靠吸血与斩杀在对抗路持续压制，大招吸血能力让他在残局中越战越勇。","cmq_skills":"[{\"name\":\"三尖两刃刀\",\"desc\":\"挥砍造成范围物理伤害并减速\"},{\"name\":\"奸雄\",\"desc\":\"汲取周围敌人生命，转化为自身护盾\"},{\"name\":\"浴血枭雄\",\"desc\":\"大幅提升吸血与攻击力\"}]"}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">14</td>
+      <td><b>后台新增英雄</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/admin/heroes</code></td>
+      <td class="json">{
+ "cmq_category_id": 2,
+ "cmq_name": "测试英雄",
+ "cmq_title": "测试称号",
+ "cmq_image": "cmq_hero_zhugeliang.jpg",
+ "cmq_difficulty": 3,
+ "cmq_popularity": 50,
+ "cmq_description": "接口测试新增",
+ "cmq_skills": "[{\"name\":\"测试技能\",\"desc\":\"测试\"}]"
+}</td>
+      <td class="json">{"code":0,"msg":"新增英雄成功","data":{"id":20}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">15</td>
+      <td><b>后台修改英雄</b></td>
+      <td class="c"><span class="m PUT">PUT</span></td>
+      <td><code>/api/admin/heroes/20</code></td>
+      <td class="json">{
+ "cmq_name": "测试英雄改",
+ "cmq_popularity": 99
+}</td>
+      <td class="json">{"code":0,"msg":"修改英雄成功","data":null}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">16</td>
+      <td><b>后台删除英雄</b></td>
+      <td class="c"><span class="m DELETE">DELETE</span></td>
+      <td><code>/api/admin/heroes/20</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"删除英雄成功","data":null}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">17</td>
+      <td><b>后台新增资讯</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/admin/news</code></td>
+      <td class="json">{
+ "cmq_title": "接口测试资讯",
+ "cmq_summary": "测试摘要",
+ "cmq_content": "测试内容",
+ "cmq_cover": "cmq_banner1.jpg"
+}</td>
+      <td class="json">{"code":0,"msg":"新增资讯成功","data":{"id":11}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">18</td>
+      <td><b>后台修改资讯</b></td>
+      <td class="c"><span class="m PUT">PUT</span></td>
+      <td><code>/api/admin/news/11</code></td>
+      <td class="json">{
+ "cmq_title": "接口测试资讯改"
+}</td>
+      <td class="json">{"code":0,"msg":"修改资讯成功","data":null}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">19</td>
+      <td><b>后台删除资讯</b></td>
+      <td class="c"><span class="m DELETE">DELETE</span></td>
+      <td><code>/api/admin/news/11</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"删除资讯成功","data":null}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">20</td>
+      <td><b>后台用户列表(搜索分页)</b></td>
+      <td class="c"><span class="m GET">GET</span></td>
+      <td><code>/api/admin/users?page=1&amp;pageSize=5</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"ok","data":{"total":10,"page":1,"pageSize":5,"list":[{"id":1,"cmq_username":"admin","cmq_phone":"13800000001","cmq_password_hash":"90ea04fc9ed1200ad3928e48999a5a9c617db584891a648de67b2397a361a57a","cmq_salt":"5a94d84f496454f7","cmq_nickname":"管理员","cmq_avatar":"","cmq_created_at":"2026-12-02T06:50:58.000Z","cmq_role":1},{"id":2,"cmq_username":"chengmingqi","cmq_phone":"13012348823","cmq_password_hash</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">21</td>
+      <td><b>用户注册(接口)</b></td>
+      <td class="c"><span class="m POST">POST</span></td>
+      <td><code>/api/user/register</code></td>
+      <td class="json">{
+ "username": "test_u3160",
+ "password": "test123456",
+ "phone": "13965203160"
+}</td>
+      <td class="json">{"code":0,"msg":"注册成功","data":{"id":13,"username":"test_u3160"}}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+    <tr>
+      <td class="c">22</td>
+      <td><b>后台删除用户</b></td>
+      <td class="c"><span class="m DELETE">DELETE</span></td>
+      <td><code>/api/admin/users/13</code></td>
+      <td class="json">—</td>
+      <td class="json">{"code":0,"msg":"删除用户成功","data":null}</td>
+      <td class="c"><span class="ok">✔ 通过</span></td>
+    </tr>
+  </table>
+  <div class="foot">测试方式：Node.js 原生 http 模块逐项调用 RESTful 接口，校验统一响应格式 code=0；后台增删改查使用临时数据并在测试后自动清理。</div>
+</div></body></html>

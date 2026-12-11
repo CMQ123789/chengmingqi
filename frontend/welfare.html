@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
+  页面：营地福利中心（每日福利）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#fdf3dd">
+  <title>营地福利中心</title>
+  <link rel="icon" href="images/cmq-logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_wf-body">
+
+    <!-- 顶部导航 -->
+    <header class="cmq_wf-nav">
+      <button class="cmq_wf-back" id="btnBack">&#8249;</button>
+      <h1>营地福利中心</h1>
+      <span class="cmq_wf-navspace"></span>
+    </header>
+
+    <!-- 我的营地币 -->
+    <section class="cmq_wf-coinarea">
+      <p class="cmq_wf-coinlabel">我的营地币</p>
+      <div class="cmq_wf-coinrow"><img src="images/cmq_wf_coin.png" alt="营地币"><b id="coinNum">725</b></div>
+    </section>
+
+    <!-- 今日可再得 -->
+    <section class="cmq_wf-card cmq_wf-today">
+      <span class="cmq_wf-todaylabel">今日可再得</span>
+      <span class="cmq_wf-todaynum"><img src="images/cmq_wf_coin.png" alt="">50</span>
+      <i class="cmq_wf-todaydiv"></i>
+      <span class="cmq_wf-todaytip">攒起来兑换皮肤吧～</span>
+    </section>
+
+    <!-- 任务列表 -->
+    <section class="cmq_wf-card">
+      <div id="taskList">
+        <div class="cmq_wf-task">
+          <div class="cmq_wf-taskinfo">
+            <p class="cmq_wf-taskname">点赞(0/1)</p>
+            <p class="cmq_wf-tasksub">每天任意点赞营地1条内容</p>
+          </div>
+          <div class="cmq_wf-taskright">
+            <span class="cmq_wf-reward"><img src="images/cmq_wf_coin.png" alt="">25</span>
+            <button class="cmq_wf-btn" data-task="点赞">去完成</button>
+          </div>
+        </div>
+        <div class="cmq_wf-task">
+          <div class="cmq_wf-taskinfo">
+            <p class="cmq_wf-taskname">分享内容(0/1)</p>
+            <p class="cmq_wf-tasksub">分享王者营地任一内容到社交网络</p>
+          </div>
+          <div class="cmq_wf-taskright">
+            <span class="cmq_wf-reward"><img src="images/cmq_wf_coin.png" alt="">25</span>
+            <button class="cmq_wf-btn" data-task="分享内容">去完成</button>
+          </div>
+        </div>
+        <div class="cmq_wf-task">
+          <div class="cmq_wf-taskinfo">
+            <p class="cmq_wf-taskname">关注作者(0/3)</p>
+            <p class="cmq_wf-tasksub">累计关注3个认证作者</p>
+          </div>
+          <div class="cmq_wf-taskright">
+            <span class="cmq_wf-reward"><img src="images/cmq_wf_diamond.png" alt="钻石">30<img class="cmq_wf-rose" src="images/cmq_wf_rose.png" alt="鲜花">1</span>
+            <button class="cmq_wf-btn" data-task="关注作者">去完成</button>
+          </div>
+        </div>
+        <div class="cmq_wf-task">
+          <div class="cmq_wf-taskinfo">
+            <p class="cmq_wf-taskname">浏览资讯(1/1)</p>
+            <p class="cmq_wf-tasksub">当日浏览营地1篇资讯</p>
+          </div>
+          <div class="cmq_wf-taskright">
+            <span class="cmq_wf-reward"><img src="images/cmq_wf_coin.png" alt="">25</span>
+            <button class="cmq_wf-btn cmq_wf-btn-done" data-task="浏览资讯">已完成</button>
+          </div>
+        </div>
+        <div class="cmq_wf-task">
+          <div class="cmq_wf-taskinfo">
+            <p class="cmq_wf-taskname">每日前往游戏专区签到(1/1)</p>
+            <p class="cmq_wf-tasksub">限时任务：前往任意游戏专区签到到...</p>
+          </div>
+          <div class="cmq_wf-taskright">
+            <span class="cmq_wf-reward"><img src="images/cmq_wf_coin.png" alt="">25</span>
+            <button class="cmq_wf-btn cmq_wf-btn-done" data-task="游戏专区签到">已完成</button>
+          </div>
+        </div>
+      </div>
+      <button class="cmq_wf-fold" id="btnFold">收起 <i id="foldArrow">&#94;</i></button>
+    </section>
+
+    <!-- 热门兑换 -->
+    <section class="cmq_wf-hot">
+      <div class="cmq_wf-hothead">
+        <h2>热门兑换</h2>
+        <button class="cmq_wf-treasure" id="btnTreasure">营地币夺宝 &gt;</button>
+      </div>
+      <div class="cmq_wf-goods">
+        <div class="cmq_wf-item">
+          <div class="cmq_wf-itemimg">
+            <span class="cmq_wf-left">剩0份</span>
+            <img class="cmq_wf-pic" src="images/cmq_wf_skin1.jpg" alt="武则天-东方不败">
+            <img class="cmq_wf-coinmark" src="images/cmq_wf_5v5.jpg" alt="5V5">
+          </div>
+          <p class="cmq_wf-itemname">武则天-东方不败</p>
+          <p class="cmq_wf-itemlimit">限兑1份</p>
+          <button class="cmq_wf-buy" data-name="武则天-东方不败"><img src="images/cmq_wf_coin.png" alt="">2666</button>
+        </div>
+        <div class="cmq_wf-item">
+          <div class="cmq_wf-itemimg">
+            <span class="cmq_wf-left">剩0份</span>
+            <img class="cmq_wf-pic" src="images/cmq_wf_skin2.jpg" alt="镜-冰刃幻境">
+            <img class="cmq_wf-coinmark" src="images/cmq_wf_5v5.jpg" alt="5V5">
+          </div>
+          <p class="cmq_wf-itemname">镜-冰刃幻境</p>
+          <p class="cmq_wf-itemlimit">限兑1份</p>
+          <button class="cmq_wf-buy" data-name="镜-冰刃幻境"><img src="images/cmq_wf_coin.png" alt="">1666</button>
+        </div>
+        <div class="cmq_wf-item">
+          <div class="cmq_wf-itemimg">
+            <img class="cmq_wf-pic" src="images/cmq_wf_expr.jpg" alt="14天限时表情">
+            <img class="cmq_wf-coinmark" src="images/cmq_wf_5v5.jpg" alt="5V5">
+          </div>
+          <p class="cmq_wf-itemname">14天限时表情-一起赢</p>
+          <p class="cmq_wf-itemlimit">限兑1份</p>
+          <button class="cmq_wf-buy" data-name="14天限时表情"><img src="images/cmq_wf_coin.png" alt="">888</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js?v=3"></script>
+  <script src="js/cmq_welfare.js"></script>
+</body>
+</html>

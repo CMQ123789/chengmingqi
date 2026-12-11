@@ -1,0 +1,46 @@
+﻿/*
+ * 姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash
+ */
+@font-face {
+  font-family: "iconfont"; /* Project id 5243995 */
+  src: url('iconfont.woff2?t=1796046814621') format('woff2'),
+       url('iconfont.woff?t=1796046814621') format('woff'),
+       url('iconfont.ttf?t=1796046814621') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-good:before {
+  content: "\e62a";
+}
+
+.icon-a-fenxiangweifenxiang:before {
+  content: "\e655";
+}
+
+.icon-a-500445776:before {
+  content: "\e604";
+}
+
+.icon-a-500445129:before {
+  content: "\e603";
+}
+
+.icon-a-500444327:before {
+  content: "\e601";
+}
+
+.icon-a-500443786:before {
+  content: "\e600";
+}
+
+.icon-a-500442931:before {
+  content: "\e602";
+}
+

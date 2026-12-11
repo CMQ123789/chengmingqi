@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<!-- 姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>王者营地 - 我</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_me-page">
+
+    <!-- 顶部蓝紫渐变区 -->
+    <header class="cmq_me-top">
+      <div class="cmq_me-topbtns">
+        <button class="cmq_me-roundbtn" id="btnQr" aria-label="二维码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>
+        </button>
+        <button class="cmq_me-roundbtn" id="btnMenu" aria-label="菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>
+        </button>
+      </div>
+
+      <div class="cmq_me-head">
+        <img class="cmq_me-avatar" src="images/cmq_me_avatar.jpg" alt="头像">
+        <div class="cmq_me-user">
+          <div class="cmq_me-nameline">
+            <span class="cmq_me-name">大连下大雨</span>
+            <span class="cmq_me-ip"><span class="cmq_me-gender">♀</span>IP:辽宁</span>
+          </div>
+          <div class="cmq_me-hello">你好</div>
+        </div>
+      </div>
+
+      <div class="cmq_me-fansrow">
+        <div class="cmq_me-fans">
+          <span class="cmq_me-num">1<i>关注</i></span>
+          <span class="cmq_me-num">0<i>粉丝</i></span>
+          <span class="cmq_me-num">38<i>访客</i></span>
+        </div>
+        <button class="cmq_me-editbtn" id="btnEdit">编辑资料</button>
+      </div>
+
+      <div class="cmq_me-games">
+        <img src="images/cmq_me_game1.jpg" alt="王者荣耀">
+        <img src="images/cmq_me_game2.jpg" alt="王者荣耀世界">
+      </div>
+
+      <!-- 战绩卡片 -->
+      <div class="cmq_me-statcard">
+        <div class="cmq_me-statname">★大连下大雨</div>
+        <div class="cmq_me-statbody">
+          <div class="cmq_me-statcols">
+            <span class="cmq_me-stat"><b>2595</b><i>总场次</i></span>
+            <span class="cmq_me-stat"><b>60%</b><i>胜率</i></span>
+            <span class="cmq_me-stat"><b>145</b><i>皮肤</i></span>
+            <span class="cmq_me-stat"><b>131</b><i>英雄</i></span>
+            <span class="cmq_me-stat"><b>198</b><i>MVP</i></span>
+          </div>
+          <div class="cmq_me-rank">
+            <img src="images/cmq_me_rank2.png" alt="至尊星耀V">
+            <i class="cmq_me-ranklabel">至尊星耀V</i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 白色面板 -->
+    <section class="cmq_me-panel">
+      <div class="cmq_me-welfare">
+        <button class="cmq_me-welfarebtn" id="btnWelfare"><img src="images/cmq_me_gift.png" alt="">每日福利</button>
+        <span class="cmq_me-wdivider"></span>
+        <button class="cmq_me-welfarebtn" id="btnShop"><img src="images/cmq_me_shop.png" alt="">营地商城</button>
+      </div>
+
+      <div class="cmq_me-row" id="rowMedal">
+        <span class="cmq_me-rowtitle">勋章</span>
+        <span class="cmq_me-rowright">看看哪些勋章容易获得<span class="cmq_me-arrow">›</span></span>
+      </div>
+
+      <div class="cmq_me-row" id="rowVip">
+        <span class="cmq_me-rowtitle">星会员</span>
+        <span class="cmq_me-rowright"><img class="cmq_me-vipimg" src="images/cmq_me_vip.png" alt="星会员4"><span class="cmq_me-arrow">›</span></span>
+      </div>
+
+      <button class="cmq_me-calendar" id="btnCalendar">王者日历 <span class="cmq_me-caret">∨</span></button>
+
+      <div class="cmq_me-medals" id="medalList">
+        <div class="cmq_me-medal">
+          <img src="images/cmq_medal_first.jpg" alt="峡谷初见">
+          <b>峡谷初见</b>
+          <i>2021-08-17</i>
+        </div>
+        <div class="cmq_me-medal">
+          <img src="images/cmq_medal_power.jpg" alt="峡谷实力">
+          <b>峡谷实力</b>
+          <em class="cmq_me-medaltag">顶级</em>
+          <i>曾经</i>
+        </div>
+        <div class="cmq_me-medal">
+          <img src="images/cmq_medal_first.jpg" alt="峡谷初见">
+          <b>峡谷初见</b>
+          <i>2021-08-17</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部导航 -->
+    <nav class="cmq_home-nav">
+      <button class="cmq_nav-item" data-nav="首页"><svg><use href="#icon-a-500442931"></use></svg>首页</button>
+      <button class="cmq_nav-item" data-nav="聊天"><svg><use href="#icon-a-500443786"></use></svg>聊天</button>
+      <button class="cmq_nav-item" data-nav="放映"><svg><use href="#icon-a-500444327"></use></svg>放映</button>
+      <button class="cmq_nav-item" data-nav="游戏"><svg><use href="#icon-a-500445129"></use></svg>游戏</button>
+      <button class="cmq_nav-item cmq_nav-active" data-nav="我"><svg><use href="#icon-a-500445776"></use></svg>我</button>
+    </nav>
+  </div>
+
+  <script src="js/cmq_icons.js"></script>
+  <script src="js/cmq_common.js?v=3"></script>
+  <script src="js/cmq_me.js"></script>
+</body>
+</html>

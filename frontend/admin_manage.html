@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<!--
+  姓名：程茗琪 | 学号：24002120212 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  页面：后台管理·数据管理（英雄/资讯/用户 三实体 CRUD：搜索 + 分页 + 增删改查）
+  入口：admin.html 仪表盘页登录后点击「数据管理」按钮进入
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12151c">
+  <title>王者营地 - 数据管理</title>
+  <link rel="icon" href="images/cmq_logo.png">
+  <link rel="stylesheet" href="css/cmq.css">
+</head>
+<body>
+  <div class="cmq_adm-body">
+    <div class="cmq_adm-main">
+      <header class="cmq_adm-head">
+        <h1>王者营地 · 数据管理</h1>
+        <span id="admWho" class="cmq_adm-who"></span>
+        <a href="admin.html" class="cmq_adm-logout" style="text-decoration:none;">&#8592; 返回仪表盘</a>
+        <button id="btnLogout" class="cmq_adm-logout">退出登录</button>
+      </header>
+
+      <!-- 实体管理 -->
+      <section class="cmq_adm-panel">
+        <div class="cmq_adm-tabs">
+          <button class="cmq_adm-tab cmq_adm-tab-on" data-entity="heroes">英雄管理</button>
+          <button class="cmq_adm-tab" data-entity="news">资讯管理</button>
+          <button class="cmq_adm-tab" data-entity="users">用户管理</button>
+        </div>
+        <div class="cmq_adm-toolbar">
+          <input type="search" id="admKeyword" placeholder="搜索关键字…">
+          <button id="btnSearch">搜索</button>
+          <button id="btnAdd" class="cmq_adm-btn-add">+ 新增</button>
+        </div>
+        <div class="cmq_adm-tablewrap">
+          <table class="cmq_adm-table">
+            <thead id="theadRow"></thead>
+            <tbody id="tbodyRow"></tbody>
+          </table>
+          <p class="cmq_adm-empty cmq_adm-hide" id="admEmpty">暂无数据</p>
+        </div>
+        <div class="cmq_adm-pager">
+          <button id="btnPrev" disabled>&#8249; 上一页</button>
+          <span id="pageInfo">第 1 / 1 页</span>
+          <button id="btnNext" disabled>下一页 &#8250;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 新增/编辑弹窗 -->
+    <div class="cmq_adm-mask cmq_adm-hide" id="admMask">
+      <div class="cmq_adm-modal">
+        <h2 id="modalTitle">新增</h2>
+        <div id="modalFields" class="cmq_adm-fields"></div>
+        <div class="cmq_adm-modalbtns">
+          <button id="btnModalCancel">取消</button>
+          <button id="btnModalSave" class="cmq_adm-btn-add">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cmq_common.js?v=3"></script>
+  <script src="js/cmq_admin_manage.js"></script>
+</body>
+</html>
